@@ -1,11 +1,13 @@
 from fastapi import APIRouter
-from .schemas import EventSchema
+from .schemas import EventSchema, EventListSchema
 
 router = APIRouter()
 
 @router.get("/")
-def get_events():
-    return {"message": "List of events"}
+def read_events() -> EventListSchema:
+    return {
+        "results" : [1,2,3]
+        }
 
 
 @router.get("/{event_id}")
